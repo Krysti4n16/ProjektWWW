@@ -1,3 +1,4 @@
+/* ===== Zmienne: paleta kolorów ===== */
 :root {
   --tlo: #f8fafc;
   --karta: #ffffff;
@@ -7,15 +8,17 @@
   --akcent: #16a34a;
   --live: #dc2626;
   --hover: #f1f5f9;
-  --gosp: #2563eb;   
-  --gosc: #dc2626;
+  --gosp: #2563eb;   /* gospodarze w statystykach – niebieski */
+  --gosc: #dc2626;   /* goście w statystykach – czerwony */
   --zaokraglenie: 12px;
 }
 
+/* ===== Podstawy ===== */
 * {
   box-sizing: border-box;
 }
 
+/* czcionka i kolor ustawione raz na body – reszta elementów je dziedziczy */
 body {
   margin: 0;
   font-family: "Inter", Arial, sans-serif;
@@ -25,6 +28,7 @@ body {
   background: var(--tlo);
 }
 
+/* grupowanie selektorów: nagłówki mają wspólną czcionkę */
 h1, h2, h3 {
   font-family: "Space Grotesk", Arial, sans-serif;
   line-height: 1.2;
@@ -34,6 +38,7 @@ h1, h2, h3 {
 h1 { font-size: 2.5rem; font-weight: 700; }
 h2 { font-size: 1.4rem; font-weight: 600; }
 
+/* sąsiad: h3 zaraz po h2 */
 h2 + h3 {
   font-size: 0.85rem;
   font-weight: 500;
@@ -43,7 +48,7 @@ h2 + h3 {
 }
 
 a {
-  color: inherit;
+  color: inherit; /* link dziedziczy kolor rodzica */
   text-decoration: none;
 }
 
@@ -64,6 +69,7 @@ main {
   margin-top: -8px;
 }
 
+/* ===== Nagłówek i menu (Flexbox) ===== */
 .naglowek {
   display: flex;
   justify-content: space-between;
@@ -90,6 +96,7 @@ main {
   padding: 0;
 }
 
+/* potomek: każdy link wewnątrz .menu */
 .menu a {
   display: block;
   padding: 8px 16px;
@@ -98,11 +105,13 @@ main {
   font-weight: 500;
 }
 
+/* selektor atrybutu: aktualna strona */
 .menu a[aria-current="page"] {
   background: var(--tekst);
   color: var(--karta);
 }
 
+/* ===== Hero ===== */
 .hero {
   text-align: center;
   padding: 48px 20px;
@@ -124,6 +133,7 @@ main {
   font-weight: 600;
 }
 
+/* ===== Układ strony głównej (Grid) ===== */
 .uklad {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -139,6 +149,7 @@ main {
   padding: 24px;
 }
 
+/* ===== Karta meczu (Grid w środku) ===== */
 .mecz {
   display: grid;
   grid-template-columns: 90px 1fr auto 1fr;
@@ -148,6 +159,7 @@ main {
   border-top: 1px solid var(--linia);
 }
 
+/* dziecko: tylko akapity bezpośrednio w .mecz */
 .mecz > p {
   margin: 0;
 }
@@ -163,6 +175,7 @@ main {
   color: var(--szary);
 }
 
+/* połączenie dwóch klas + potomek: status meczu na żywo */
 .mecz.live .status {
   color: var(--live);
   font-weight: 700;
@@ -175,6 +188,7 @@ main {
   font-weight: 500;
 }
 
+/* druga drużyna wyrównana do prawej */
 .druzyna:last-child {
   flex-direction: row-reverse;
   text-align: right;
@@ -193,6 +207,7 @@ main {
   text-align: center;
 }
 
+/* ===== Top 5 ===== */
 .top-lista {
   padding-left: 20px;
   margin: 0 0 16px;
@@ -217,6 +232,7 @@ main {
   border-radius: var(--zaokraglenie);
 }
 
+/* ===== Tabela ===== */
 .tabela {
   width: 100%;
   border-collapse: collapse;
@@ -248,6 +264,7 @@ main {
   background: var(--tlo);
 }
 
+/* pseudoklasa :nth-child – druga kolumna (drużyna) do lewej */
 .tabela th:nth-child(2) {
   text-align: left;
 }
@@ -269,6 +286,7 @@ main {
   color: var(--szary);
 }
 
+/* ===== Kontakt ===== */
 .kontakt {
   max-width: 560px;
   margin: 0 auto;
@@ -281,6 +299,7 @@ main {
   padding: 24px;
 }
 
+/* kolor ramki aktywnego pola zmieniony z niebieskiego (Bootstrap) na nasz zielony */
 .formularz .form-control:focus,
 .formularz .form-select:focus {
   border-color: var(--akcent);
@@ -296,6 +315,7 @@ main {
   border: none;
 }
 
+/* ===== Stopka ===== */
 .stopka {
   text-align: center;
   padding: 24px;
@@ -304,6 +324,12 @@ main {
   border-top: 1px solid var(--linia);
 }
 
+/* =========================================================
+   ETAP 4: animacje (:hover, :focus, transition),
+   pseudoelementy (::before, ::after) i responsywność
+   ========================================================= */
+
+/* ===== Płynne przejścia ===== */
 .menu a,
 .przycisk,
 .mecz,
@@ -318,6 +344,7 @@ main {
   color: var(--tekst);
 }
 
+/* aktywna strona zostaje ciemna także po najechaniu */
 .menu a[aria-current="page"]:hover {
   background: var(--tekst);
   color: var(--karta);
@@ -337,6 +364,7 @@ main {
   background: var(--hover);
 }
 
+/* wynik, który otwiera pop-up */
 button.wynik:hover {
   background: var(--tekst);
   color: var(--karta);
@@ -350,6 +378,9 @@ button.wynik:hover {
   background: var(--hover);
 }
 
+/* ===== Pseudoelementy ===== */
+
+/* pulsująca kropka przed "LIVE" */
 .mecz.live .status::before {
   content: "";
   display: inline-block;
@@ -365,6 +396,7 @@ button.wynik:hover {
   50% { opacity: 0.2; }
 }
 
+/* kropka obok punktu legendy */
 .legenda li::before {
   content: "";
   display: inline-block;
@@ -374,6 +406,7 @@ button.wynik:hover {
   border-radius: 50%;
 }
 
+/* kolorowe paski przy pozycjach w tabeli */
 .tabela tr td:first-child {
   position: relative;
 }
@@ -390,6 +423,7 @@ button.wynik:hover {
   border-radius: 2px;
 }
 
+/* ten sam kolor dla paska w tabeli i kropki w legendzie */
 .tabela tr.lm td:first-child::before,
 .legenda .lm::before {
   background: var(--akcent);
@@ -405,6 +439,7 @@ button.wynik:hover {
   background: var(--live);
 }
 
+/* zielona linia pod tytułem strony */
 h1::after {
   content: "";
   display: block;
@@ -419,13 +454,16 @@ h1::after {
   margin: 12px auto 0;
 }
 
+/* ===== Responsywność ===== */
+
+/* tablet */
 @media (max-width: 800px) {
   .uklad {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* panel boczny pod listą meczów */
   }
 
   .obrazek {
-    display: none; 
+    display: none; /* na mniejszym ekranie rysunek boiska jest zbędny */
   }
 
   h1 {
@@ -433,6 +471,7 @@ h1::after {
   }
 }
 
+/* telefon */
 @media (max-width: 600px) {
   .naglowek {
     flex-direction: column;
@@ -454,6 +493,7 @@ h1::after {
     padding: 16px;
   }
 
+  /* status meczu nad drużynami, na całą szerokość */
   .mecz {
     grid-template-columns: 1fr auto 1fr;
     gap: 8px;
@@ -472,6 +512,7 @@ h1::after {
     min-width: 50px;
   }
 
+  /* w tabeli chowamy kolumny W, R, P */
   .szczegoly {
     display: none;
   }
@@ -487,6 +528,11 @@ h1::after {
   }
 }
 
+/* =========================================================
+   ETAP 5: pop-up (Bootstrap Modal) i dostępność
+   ========================================================= */
+
+/* ===== Pop-up ze szczegółami meczu ===== */
 .modal-content {
   border: none;
   border-radius: var(--zaokraglenie);
@@ -516,6 +562,7 @@ h1::after {
   border-bottom: none;
 }
 
+/* etykieta w szczegółach: mała, szara */
 .szczegoly-meczu span {
   display: block;
   font-size: 0.75rem;
@@ -524,6 +571,7 @@ h1::after {
   color: var(--szary);
 }
 
+/* ===== Statystyki meczu z paskami ===== */
 .statystyki h3 {
   font-size: 1rem;
   margin: 24px 0 12px;
@@ -533,6 +581,7 @@ h1::after {
   margin-bottom: 14px;
 }
 
+/* wartość gospodarzy | nazwa statystyki | wartość gości */
 .statystyka-opis {
   display: flex;
   justify-content: space-between;
@@ -553,6 +602,7 @@ h1::after {
 .gosp { background: var(--gosp); }
 .gosc { background: var(--gosc); }
 
+/* cały pasek = 100% w kolorze gości, niebieska część = udział gospodarzy */
 .pasek {
   height: 8px;
   border-radius: 999px;
@@ -571,7 +621,9 @@ h1::after {
   from { width: 0; }
 }
 
+/* ===== Dostępność ===== */
 
+/* link "Przejdź do treści" – widoczny dopiero po wciśnięciu Tab */
 .pomin {
   position: absolute;
   left: 16px;
@@ -588,12 +640,14 @@ h1::after {
   color: var(--karta);
 }
 
+/* wyraźna ramka przy poruszaniu się klawiaturą */
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--akcent);
   outline-offset: 2px;
 }
 
+/* wyłączenie animacji, jeśli użytkownik ma to ustawione w systemie */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
