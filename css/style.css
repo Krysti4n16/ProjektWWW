@@ -161,6 +161,12 @@ main {
   margin: 0;
 }
 
+.podpowiedz {
+  font-size: 0.85rem;
+  color: var(--szary);
+  margin: -8px 0 8px;
+}
+
 .status {
   font-size: 0.85rem;
   color: var(--szary);
@@ -186,6 +192,11 @@ main {
 }
 
 .wynik {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: inherit;
   font-family: "Space Grotesk", Arial, sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
@@ -279,41 +290,26 @@ main {
 }
 
 .formularz {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   background: var(--karta);
   border: 1px solid var(--linia);
   border-radius: var(--zaokraglenie);
   padding: 24px;
 }
 
-.formularz label {
-  font-weight: 500;
-  font-size: 0.9rem;
+/* kolor ramki aktywnego pola zmieniony z niebieskiego (Bootstrap) na nasz zielony */
+.formularz .form-control:focus,
+.formularz .form-select:focus {
+  border-color: var(--akcent);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
 }
 
-/* czcionka dziedziczona także przez pola formularza */
-.formularz input,
-.formularz select,
-.formularz textarea {
-  font: inherit;
-  background: var(--karta);
-  padding: 10px 12px;
-  border: 1px solid var(--linia);
-  border-radius: 8px;
-  margin-bottom: 8px;
+.formularz .form-check-input:checked {
+  background-color: var(--akcent);
+  border-color: var(--akcent);
 }
 
-.formularz button {
-  font: inherit;
-  font-weight: 600;
-  padding: 12px;
+.formularz .przycisk {
   border: none;
-  border-radius: 999px;
-  background: var(--akcent);
-  color: #fff;
-  cursor: pointer;
 }
 
 /* ===== Stopka ===== */
@@ -335,11 +331,8 @@ main {
 .przycisk,
 .mecz,
 .link,
-.tabela tbody tr,
-.formularz input,
-.formularz select,
-.formularz textarea,
-.formularz button {
+.wynik,
+.tabela tbody tr {
   transition: all 0.25s ease;
 }
 
@@ -354,8 +347,7 @@ main {
   color: #fff;
 }
 
-.przycisk:hover,
-.formularz button:hover {
+.przycisk:hover {
   background: #15803d;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
@@ -370,20 +362,18 @@ main {
   background: #f1f5f9;
 }
 
+/* wynik, który otwiera pop-up */
+button.wynik:hover {
+  background: var(--tekst);
+  color: #fff;
+}
+
 .link:hover {
   padding-left: 6px;
 }
 
 .tabela tbody tr:hover {
   background: #f1f5f9;
-}
-
-.formularz input:focus,
-.formularz select:focus,
-.formularz textarea:focus {
-  outline: none;
-  border-color: var(--akcent);
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
 }
 
 /* ===== Pseudoelementy ===== */
@@ -532,5 +522,82 @@ h1::after {
   .legenda {
     flex-wrap: wrap;
     gap: 12px;
+  }
+}
+
+/* =========================================================
+   ETAP 5: pop-up (Bootstrap Modal) i dostępność
+   ========================================================= */
+
+/* ===== Pop-up ze szczegółami meczu ===== */
+.modal-content {
+  border: none;
+  border-radius: var(--zaokraglenie);
+}
+
+.modal-title {
+  margin: 0;
+}
+
+.status-live {
+  color: var(--live);
+  font-weight: 700;
+}
+
+.szczegoly-meczu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.szczegoly-meczu li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linia);
+}
+
+.szczegoly-meczu li:last-child {
+  border-bottom: none;
+}
+
+/* etykieta w szczegółach: mała, szara */
+.szczegoly-meczu span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--szary);
+}
+
+/* ===== Dostępność ===== */
+
+/* link "Przejdź do treści" – widoczny dopiero po wciśnięciu Tab */
+.pomin {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--tekst);
+  color: #fff;
+  z-index: 10;
+}
+
+.pomin:focus {
+  top: 16px;
+  color: #fff;
+}
+
+/* wyraźna ramka przy poruszaniu się klawiaturą */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--akcent);
+  outline-offset: 2px;
+}
+
+/* wyłączenie animacji, jeśli użytkownik ma to ustawione w systemie */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }
