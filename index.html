@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiveWynik – wyniki na żywo</title>
+</head>
+<body>
+
+  <header class="naglowek">
+    <a href="index.html" class="logo">
+      <img src="img/logo.svg" alt="" width="32" height="32">
+      LiveWynik
+    </a>
+    <nav aria-label="Menu główne">
+      <ul class="menu">
+        <li><a href="index.html" class="aktywny" aria-current="page">Mecze</a></li>
+        <li><a href="tabela.html">Tabela</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Wyniki na żywo</h1>
+      <p>Wszystkie mecze Ekstraklasy w jednym miejscu. Prosto i bez reklam.</p>
+      <a href="tabela.html" class="przycisk">Zobacz tabelę</a>
+    </section>
+
+    <div class="uklad">
+      <section class="mecze" aria-labelledby="tytul-mecze">
+        <h2 id="tytul-mecze">Dzisiejsze mecze</h2>
+        <h3 class="kolejka">Ekstraklasa · 18. kolejka</h3>
+
+        <article class="mecz live">
+          <p class="status">LIVE 67'</p>
+          <div class="druzyna">
+            <img src="img/legia.svg" alt="Herb Legii Warszawa" width="32" height="32">
+            <span>Legia</span>
+          </div>
+          <p class="wynik">2 : 1</p>
+          <div class="druzyna">
+            <img src="img/lech.svg" alt="Herb Lecha Poznań" width="32" height="32">
+            <span>Lech</span>
+          </div>
+        </article>
+
+        <article class="mecz">
+          <p class="status">Koniec</p>
+          <div class="druzyna">
+            <img src="img/rakow.svg" alt="Herb Rakowa Częstochowa" width="32" height="32">
+            <span>Raków</span>
+          </div>
+          <p class="wynik">0 : 0</p>
+          <div class="druzyna">
+            <img src="img/pogon.svg" alt="Herb Pogoni Szczecin" width="32" height="32">
+            <span>Pogoń</span>
+          </div>
+        </article>
+
+        <article class="mecz">
+          <p class="status"><time datetime="20:30">20:30</time></p>
+          <div class="druzyna">
+            <img src="img/jagiellonia.svg" alt="Herb Jagiellonii Białystok" width="32" height="32">
+            <span>Jagiellonia</span>
+          </div>
+          <p class="wynik">– : –</p>
+          <div class="druzyna">
+            <img src="img/gornik.svg" alt="Herb Górnika Zabrze" width="32" height="32">
+            <span>Górnik</span>
+          </div>
+        </article>
+
+        <article class="mecz">
+          <p class="status"><time datetime="20:30">20:30</time></p>
+          <div class="druzyna">
+            <img src="img/cracovia.svg" alt="Herb Cracovii" width="32" height="32">
+            <span>Cracovia</span>
+          </div>
+          <p class="wynik">– : –</p>
+          <div class="druzyna">
+            <img src="img/widzew.svg" alt="Herb Widzewa Łódź" width="32" height="32">
+            <span>Widzew</span>
+          </div>
+        </article>
+      </section>
+
+      <aside class="top" aria-labelledby="tytul-top">
+        <h2 id="tytul-top">Top 5 tabeli</h2>
+        <ol class="top-lista">
+          <li><span>Legia</span> <strong>38 pkt</strong></li>
+          <li><span>Lech</span> <strong>35 pkt</strong></li>
+          <li><span>Raków</span> <strong>33 pkt</strong></li>
+          <li><span>Jagiellonia</span> <strong>30 pkt</strong></li>
+          <li><span>Pogoń</span> <strong>28 pkt</strong></li>
+        </ol>
+        <a href="tabela.html" class="link">Pełna tabela →</a>
+        <img src="img/boisko.svg" alt="Rysunek boiska piłkarskiego widzianego z góry" class="obrazek" width="600" height="380">
+      </aside>
+    </div>
+  </main>
+
+  <footer class="stopka">
+    <p>© 2026 LiveWynik · Projekt na Techniki WWW · Dane przykładowe</p>
+  </footer>
+
+</body>
+</html>

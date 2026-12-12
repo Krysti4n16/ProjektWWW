@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt – LiveWynik</title>
+</head>
+<body>
+
+  <header class="naglowek">
+    <a href="index.html" class="logo">
+      <img src="img/logo.svg" alt="" width="32" height="32">
+      LiveWynik
+    </a>
+    <nav aria-label="Menu główne">
+      <ul class="menu">
+        <li><a href="index.html">Mecze</a></li>
+        <li><a href="tabela.html">Tabela</a></li>
+        <li><a href="kontakt.html" class="aktywny" aria-current="page">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="kontakt">
+      <h1>Kontakt</h1>
+      <p class="opis">Znalazłeś błąd w wyniku albo masz pomysł? Napisz do nas.</p>
+
+      <form class="formularz" action="#" method="post">
+        <label for="imie">Imię</label>
+        <input type="text" id="imie" name="imie" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="temat">Temat</label>
+        <select id="temat" name="temat">
+          <option>Błąd w wyniku</option>
+          <option>Propozycja</option>
+          <option>Inne</option>
+        </select>
+
+        <label for="wiadomosc">Wiadomość</label>
+        <textarea id="wiadomosc" name="wiadomosc" rows="5" required></textarea>
+
+        <button type="submit">Wyślij</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="stopka">
+    <p>© 2026 LiveWynik · Projekt na Techniki WWW · Dane przykładowe</p>
+  </footer>
+
+</body>
+</html>
