@@ -324,3 +324,213 @@ main {
   color: var(--szary);
   border-top: 1px solid var(--linia);
 }
+
+/* =========================================================
+   ETAP 4: animacje (:hover, :focus, transition),
+   pseudoelementy (::before, ::after) i responsywność
+   ========================================================= */
+
+/* ===== Płynne przejścia ===== */
+.menu a,
+.przycisk,
+.mecz,
+.link,
+.tabela tbody tr,
+.formularz input,
+.formularz select,
+.formularz textarea,
+.formularz button {
+  transition: all 0.25s ease;
+}
+
+.menu a:hover {
+  background: var(--linia);
+  color: var(--tekst);
+}
+
+/* aktywna strona zostaje ciemna także po najechaniu */
+.menu a[aria-current="page"]:hover {
+  background: var(--tekst);
+  color: #fff;
+}
+
+.przycisk:hover,
+.formularz button:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
+}
+
+.mecz {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.mecz:hover {
+  background: #f1f5f9;
+}
+
+.link:hover {
+  padding-left: 6px;
+}
+
+.tabela tbody tr:hover {
+  background: #f1f5f9;
+}
+
+.formularz input:focus,
+.formularz select:focus,
+.formularz textarea:focus {
+  outline: none;
+  border-color: var(--akcent);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+/* ===== Pseudoelementy ===== */
+
+/* pulsująca kropka przed "LIVE" */
+.mecz.live .status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--live);
+  animation: puls 1.5s infinite;
+}
+
+@keyframes puls {
+  50% { opacity: 0.2; }
+}
+
+/* kropka obok punktu legendy */
+.legenda li::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+
+/* kolorowe paski przy pozycjach w tabeli */
+.tabela tr td:first-child {
+  position: relative;
+}
+
+.tabela tr.lm td:first-child::before,
+.tabela tr.puchary td:first-child::before,
+.tabela tr.spadek td:first-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 2px;
+}
+
+/* ten sam kolor dla paska w tabeli i kropki w legendzie */
+.tabela tr.lm td:first-child::before,
+.legenda .lm::before {
+  background: var(--akcent);
+}
+
+.tabela tr.puchary td:first-child::before,
+.legenda .puchary::before {
+  background: #2563eb;
+}
+
+.tabela tr.spadek td:first-child::before,
+.legenda .spadek::before {
+  background: var(--live);
+}
+
+/* zielona linia pod tytułem strony */
+h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--akcent);
+}
+
+.hero h1::after {
+  margin: 12px auto 0;
+}
+
+/* ===== Responsywność ===== */
+
+/* tablet */
+@media (max-width: 800px) {
+  .uklad {
+    grid-template-columns: 1fr; /* panel boczny pod listą meczów */
+  }
+
+  .obrazek {
+    display: none; /* na mniejszym ekranie rysunek boiska jest zbędny */
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+/* telefon */
+@media (max-width: 600px) {
+  .naglowek {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  main {
+    padding: 20px 12px;
+  }
+
+  .hero {
+    padding: 24px 0;
+  }
+
+  .mecze,
+  .top {
+    padding: 16px;
+  }
+
+  /* status meczu nad drużynami, na całą szerokość */
+  .mecz {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+  }
+
+  .mecz .status {
+    grid-column: 1 / -1;
+  }
+
+  .druzyna {
+    font-size: 0.9rem;
+  }
+
+  .wynik {
+    font-size: 1.2rem;
+    min-width: 50px;
+  }
+
+  /* w tabeli chowamy kolumny W, R, P */
+  .szczegoly {
+    display: none;
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: 10px 8px;
+  }
+
+  .legenda {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
